@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox World</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #17191f;
+  color: white;
+}
+header {
+  background: #252831;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+main { padding: 25px; }
+h1 { font-size: 34px; }
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 18px;
+}
+.card {
+  background: #292e3a;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.card button, .play {
+  background: #1687ff;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+#game {
+  height: 350px;
+  background: linear-gradient(#68b8ff,#80d66b);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+#player {
+  position: absolute;
+  bottom: 30px;
+  left: 50px;
+  font-size: 45px;
+}
+#coin {
+  position: absolute;
+  bottom: 45px;
+  left: 250px;
+  font-size: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 Roblox World</div>
+<nav>
+<a href="#home">Start</a>
+<a href="#games">Spiele</a>
+<a href="#profile">Profil</a>
+</nav>
+</header>
+
+<main id="home">
+<h1>Willkommen in Roblox World!</h1>
+<p>Entdecke Spiele und sammle Münzen.</p>
+
+<h2>Deine Münzen: <span id="coins">0</span> 🪙</h2>
+
+<h2 id="games">Beliebte Spiele</h2>
+<div class="games">
+<div class="card">
+<h3>🌴 Insel-Abenteuer</h3>
+<p>Sammle Münzen auf einer Insel.</p>
+<button onclick="startGame()">Spielen</button>
+</div>
+<div class="card">
+<h3>🏃 Parkour</h3>
+<p>Ein Hindernis-Abenteuer.</p>
+<button onclick="alert('Parkour kommt bald!')">Spielen</button>
+</div>
+<div class="card">
+<h3>🚀 Weltraum</h3>
+<p>Erkunde das Weltall.</p>
+<button onclick="alert('Weltraum kommt bald!')">Spielen</button>
+</div>
+</div>
+
+<h2>Deine Spielwelt</h2>
+<div id="game">
+<div id="player">🧍</div>
+<div id="coin">🪙</div>
+</div>
+
+<section id="profile">
+<h2>👤 Mein Profil</h2>
+<p>Willkommen bei Roblox World!</p>
+</section>
+</main>
+
+<script>
+let coins = 0;
+let x = 50;
+
+function startGame() {
+ document.getElementById("game").style.display = "block";
+}
+
+document.addEventListener("keydown", function(e) {
+ if (document.getElementById("game").style.display === "none") return;
+
+ if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") x += 15;
+ if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") x -= 15;
+
+ x = Math.max(0, Math.min(850, x));
+ document.getElementById("player").style.left = x + "px";
+
+ let coin = document.getElementById("coin");
+ let coinX = parseInt(coin.style.left || 250);
+
+ if (Math.abs(x - coinX) < 35) {
+   coins++;
+   document.getElementById("coins").textContent = coins;
+   coin.style.left = (Math.random() * 750 + 20) + "px";
+ }
+});
+</script>
+
+</body>
+</html>
